@@ -6,6 +6,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.*;
+
 
 public class MetodosDB {
 
@@ -63,11 +65,34 @@ public class MetodosDB {
 		}
 	}
 	
+	
+	
 	public static void mostrarDatos() {
-		Connection conexion = GestorConexiones.conexion("world");
+		try {
+			Connection con = GestorConexiones.conexion("world");
+			Statement st = con.createStatement();
+			String consulta = "SELECT * FROM COUNTRY ";
+			ResultSet rs = st.executeQuery(consulta);
+			ResultSetMetaData rsmdt = rs.getMetaData();
+			
+				for (int i = 1; i < rsmdt.getColumnCount(); i++) {
+					System.out.println(rsmdt.getColumnName(i) +" -- "+ rsmdt.getColumnTypeName(i));
+					
+				}
+				
+			
+			
+			rs.close();
+			st.close();
+			con.close();
+ 
+		} catch (SQLException e) {
+			System.out.println("Error al conectar a la Base de Datos: " + e.getMessage());
+ 
+		}
+	}
 		
 	}
 
-	}
 	
 
